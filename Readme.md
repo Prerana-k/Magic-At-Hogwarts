@@ -12,20 +12,6 @@ The project combines a Python application with HTML templates and CSS styling to
 - Python
 - HTML
 - CSS
-
-📁 Project Structure
-
-Magic-At-Hogwarts/
-│
-├── app.py
-├── requirements.txt
-│
-├── static/
-│   ├── style.css
-│   └── .gitignore
-│
-└── templates/
-    └── index.html
   
 ⚙️ Installation and Setup
 
