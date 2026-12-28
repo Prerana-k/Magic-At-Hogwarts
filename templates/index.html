@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Magic at Hogwarts 🪄</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="sparkles"></div>
+    
+    <div class="container">
+        <h1>🏰 Welcome to Hogwarts School of Witchcraft and Wizardry 🏰</h1>
+        <p class="intro">
+            Hidden deep within the Scottish Highlands lies a castle unlike any other — a place where portraits talk, staircases move, and owls deliver mail. 
+            Here, students from all four houses — <b>Gryffindor</b>, <b>Slytherin</b>, <b>Ravenclaw</b>, and <b>Hufflepuff</b> — learn spells, brew potions, and uncover the secrets of the wizarding world.  
+            <br><br>
+            Whether you’re a first-year or a seasoned wizard, this enchanted website lets you explore magical spells, discover beloved characters, and relive the wonder of Hogwarts. ✨
+        </p>
+
+        <div class="spell-day">
+            <h2>🪄 Spell of the Day: {{ spell_of_day.name }}</h2>
+            <p>{{ spell_of_day.effect or "Effect unknown... mysterious indeed!" }}</p>
+        </div>
+
+        <form action="/search" method="POST" class="search-box">
+            <input type="text" name="query" placeholder="Search for a spell or character..." required>
+            <select name="type">
+                <option value="character">Character</option>
+                <option value="spell">Spell</option>
+            </select>
+            <button type="submit">🔍 Search</button>
+        </form>
+
+        {% if result %}
+<div class="result {{ result.house|default('', true)|lower }}">
+    {% if result.error %}
+        <p>{{ result.error }}</p>
+    {% else %}
+        <h2>{{ result.name }}</h2>
+        
+        {% if result.image %}
+            <img src="{{ result.image }}" alt="{{ result.name }}" class="char-img">
+        {% endif %}
+
+        {% if result.house %}
+            <p>🏠 <b>House:</b> {{ result.house }}</p>
+        {% endif %}
+
+        {% if result.actor %}
+            <p>🎭 <b>Actor:</b> {{ result.actor }}</p>
+        {% endif %}
+
+        {% if result.ancestry %}
+            <p>🩸 <b>Ancestry:</b> {{ result.ancestry }}</p>
+        {% endif %}
+
+        {% if result.patronus %}
+            <p>🦌 <b>Patronus:</b> {{ result.patronus }}</p>
+        {% endif %}
+
+        {% if result.wand %}
+            <p>🪄 <b>Wand:</b> 
+                {{ result.wand.core|default('Unknown core') }}, 
+                {{ result.wand.wood|default('Unknown wood') }}
+            </p>
+        {% endif %}
+
+        {% if result.dateOfBirth %}
+            <p>🎂 <b>Date of Birth:</b> {{ result.dateOfBirth }}</p>
+        {% endif %}
+
+        {% if result.eyeColour %}
+            <p>👁️ <b>Eye Colour:</b> {{ result.eyeColour }}</p>
+        {% endif %}
+
+        {% if result.hairColour %}
+            <p>💇 <b>Hair Colour:</b> {{ result.hairColour }}</p>
+        {% endif %}
+
+        {% if result.effect %}
+            <p>✨ <b>Effect:</b> {{ result.effect }}</p>
+        {% endif %}
+
+        {% if result.description %}
+            <p>📜 <b>Description:</b> {{ result.description }}</p>
+        {% endif %}
+    {% endif %}
+</div>
+{% endif %}

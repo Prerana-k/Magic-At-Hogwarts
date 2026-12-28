@@ -1,0 +1,131 @@
+/* 🌌 Magical Background */
+body {
+    background: linear-gradient(180deg, #000000, #1a1a40, #000);
+    background-attachment: fixed;
+    color: #f5e6ca;
+    font-family: 'Georgia', serif;
+    text-align: center;
+    padding: 40px;
+    overflow-x: hidden;
+}
+
+/* ✨ Page Container */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px gold;
+}
+
+/* 🏰 Title */
+h1 {
+    color: #d4af37;
+    font-size: 2.8em;
+    text-shadow: 0 0 20px #ffd700;
+    margin-bottom: 15px;
+}
+
+/* 📜 Introduction */
+.intro {
+    color: #e0d7c6;
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* 🪄 Spell of the Day */
+.spell-day {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid gold;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 30px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px gold; }
+    to { box-shadow: 0 0 25px goldenrod; }
+}
+
+/* 🔍 Search Box */
+.search-box {
+    margin-bottom: 40px;
+}
+
+input, select, button {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1em;
+}
+
+input, select {
+    width: 200px;
+    text-align: center;
+}
+
+button {
+    background-color: #6a0572;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #8d0ba9;
+    transform: scale(1.1);
+}
+
+/* 🧙‍♂️ Result Card */
+.result {
+    margin-top: 30px;
+    background-color: rgba(255, 255, 255, 0.08);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #d4af37;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.result:hover {
+    transform: scale(1.03);
+}
+
+/* 🧙‍♀️ Character Image */
+.char-img {
+    width: 200px;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #d4af37;
+    margin: 15px auto;
+    display: block;
+}
+
+/* 🏰 Hogwarts House Colors */
+.gryffindor { border: 3px solid #7f0909; box-shadow: 0 0 15px #7f0909; }
+.slytherin { border: 3px solid #1a472a; box-shadow: 0 0 15px #1a472a; }
+.ravenclaw { border: 3px solid #0e1a40; box-shadow: 0 0 15px #0e1a40; }
+.hufflepuff { border: 3px solid #ecb939; box-shadow: 0 0 15px #ecb939; }
+
+/* 🌟 Floating sparkles */
+.sparkles::before, .sparkles::after {
+    content: '✨';
+    position: absolute;
+    animation: float 5s infinite ease-in-out;
+    font-size: 1.5em;
+    opacity: 0.7;
+}
+
+.sparkles::before { left: 10%; animation-delay: 0s; }
+.sparkles::after { left: 80%; animation-delay: 2s; }
+
+@keyframes float {
+    0% { top: 100%; opacity: 0; }
+    50% { top: 50%; opacity: 1; }
+    100% { top: 0%; opacity: 0; }
+}
